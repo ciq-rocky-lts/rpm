@@ -48,7 +48,7 @@
 Summary: The RPM package management system
 Name: rpm
 Version: %{rpmver}
-Release: %{?snapver:0.%{snapver}.}%{rel}%{?dist}
+Release: %{?snapver:0.%{snapver}.}%{rel}.1%{?dist}
 Url: http://www.rpm.org/
 Source0: http://ftp.rpm.org/releases/%{srcdir}/rpm-%{srcver}.tar.bz2
 %if %{with bdb} && %{with int_bdb}
@@ -125,6 +125,12 @@ Patch916: 0006-debugedit-Handle-DWARF-5-debug_line-and-debug_line_s.patch
 Patch1000: rpm-4.16.1.3-hashtab-use-after-free-fix.patch
 Patch1001: rpm-4.16.1.3-find_debuginfo_vendor_opts.patch
 Patch1002: 0001-Macroize-find-debuginfo-script-location.patch
+# CVE-2026-84837 - from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-43.el9_9.src.rpm
+Patch1003: rpm-4.16.1-CVE-2026-84837_p1.patch
+# CVE-2026-84837, CVE-2026-84838 - verbatim from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-43.el9_9.src.rpm
+Patch1004: rpm-4.16.1-CVE-2026-84837_p2.patch
+# CVE-2026-84837 - from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-43.el9_9.src.rpm
+Patch1005: rpm-4.16.1-CVE-2026-84837_p3.patch
 
 # Partially GPL/LGPL dual-licensed and some bits with BSD
 # SourceLicense: (GPLv2+ and LGPLv2+ with exceptions) and BSD
@@ -653,6 +659,10 @@ fi
 %doc doc/librpm/html/*
 
 %changelog
+* Sun Dec 06 2026 pmp <packager@ciq.com> - 4.16.1.3-28.1
+- Fix CVE-2026-84837
+- Fix CVE-2026-84838
+
 
 * Wed Aug 28 2024 Pratham Patel <ppatel@ciq.com> - 4.16.1.3-28
 - Bump release for fixing Peridot refusing to build the same NVR
