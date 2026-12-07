@@ -48,7 +48,7 @@
 Summary: The RPM package management system
 Name: rpm
 Version: %{rpmver}
-Release: %{?snapver:0.%{snapver}.}%{rel}.1%{?dist}
+Release: %{?snapver:0.%{snapver}.}%{rel}.2%{?dist}
 Url: http://www.rpm.org/
 Source0: http://ftp.rpm.org/releases/%{srcdir}/rpm-%{srcver}.tar.bz2
 %if %{with bdb} && %{with int_bdb}
@@ -131,6 +131,8 @@ Patch1003: rpm-4.16.1-CVE-2026-84837_p1.patch
 Patch1004: rpm-4.16.1-CVE-2026-84837_p2.patch
 # CVE-2026-84837 - from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-43.el9_9.src.rpm
 Patch1005: rpm-4.16.1-CVE-2026-84837_p3.patch
+# CVE-2026-78367 - verbatim from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-43.el9_9.src.rpm
+Patch1006: rpm-4.16.1-CVE-2026-78367.patch
 
 # Partially GPL/LGPL dual-licensed and some bits with BSD
 # SourceLicense: (GPLv2+ and LGPLv2+ with exceptions) and BSD
@@ -659,6 +661,9 @@ fi
 %doc doc/librpm/html/*
 
 %changelog
+* Mon Dec 07 2026 pmp <packager@ciq.com> - 4.16.1.3-28.2
+- Fix CVE-2026-78367
+
 * Sun Dec 06 2026 pmp <packager@ciq.com> - 4.16.1.3-28.1
 - Fix CVE-2026-84837
 - Fix CVE-2026-84838
