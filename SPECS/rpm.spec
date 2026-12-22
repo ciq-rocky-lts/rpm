@@ -48,7 +48,7 @@
 Summary: The RPM package management system
 Name: rpm
 Version: %{rpmver}
-Release: %{?snapver:0.%{snapver}.}%{rel}.2%{?dist}
+Release: %{?snapver:0.%{snapver}.}%{rel}.3%{?dist}
 Url: http://www.rpm.org/
 Source0: http://ftp.rpm.org/releases/%{srcdir}/rpm-%{srcver}.tar.bz2
 %if %{with bdb} && %{with int_bdb}
@@ -133,6 +133,20 @@ Patch1004: rpm-4.16.1-CVE-2026-84837_p2.patch
 Patch1005: rpm-4.16.1-CVE-2026-84837_p3.patch
 # CVE-2026-78367 - verbatim from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-43.el9_9.src.rpm
 Patch1006: rpm-4.16.1-CVE-2026-78367.patch
+# CVE-2026-95519 - from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-45.el9_9.src.rpm
+Patch1007: rpm-4.16.1-CVE-2026-95519.patch
+# CVE-2026-95521 - from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-45.el9_9.src.rpm
+Patch1008: rpm-4.16.1-CVE-2026-95521.patch
+# CVE-2026-95520 - from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-45.el9_9.src.rpm
+Patch1009: rpm-4.16.1-CVE-2026-95520.patch
+# CVE-2026-103242 - from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-45.el9_9.src.rpm
+Patch1010: rpm-4.16.1-CVE-2026-103242_p1.patch
+# CVE-2026-103242 - from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-45.el9_9.src.rpm
+Patch1011: rpm-4.16.1-CVE-2026-103242_p2.patch
+# CVE-2026-103242 - from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-45.el9_9.src.rpm
+Patch1012: rpm-4.16.1-CVE-2026-103242_p3.patch
+# CVE-2026-103242 - from Rocky Linux: https://dl.rockylinux.org/pub/rocky/9/BaseOS/source/tree/Packages/r/rpm-4.16.1.3-45.el9_9.src.rpm
+Patch1013: rpm-4.16.1-CVE-2026-103242_p4.patch
 
 # Partially GPL/LGPL dual-licensed and some bits with BSD
 # SourceLicense: (GPLv2+ and LGPLv2+ with exceptions) and BSD
@@ -661,6 +675,12 @@ fi
 %doc doc/librpm/html/*
 
 %changelog
+* Fri Dec 18 2026 pmp <packager@ciq.com> - 4.16.1.3-28.3
+- Fix CVE-2026-95519
+- Fix CVE-2026-95521
+- Fix CVE-2026-95520
+- Fix CVE-2026-103242
+
 * Mon Dec 07 2026 pmp <packager@ciq.com> - 4.16.1.3-28.2
 - Fix CVE-2026-78367
 
