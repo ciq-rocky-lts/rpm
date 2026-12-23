@@ -36,7 +36,7 @@
 Summary: The RPM package management system
 Name: rpm
 Version: %{rpmver}
-Release: %{?snapver:0.%{snapver}.}%{baserelease}.1%{?dist}
+Release: %{?snapver:0.%{snapver}.}%{baserelease}.2%{?dist}
 Url: http://www.rpm.org/
 License: GPL-2.0-or-later
 Source0: http://ftp.rpm.org/releases/%{srcdir}/rpm-%{srcver}.tar.bz2
@@ -71,6 +71,22 @@ Patch10: rpm-4.19.1.1-CVE-2026-84838-09-rename-doUntar-param.patch
 Patch11: rpm-4.19.1.1-CVE-2026-84838-10-prevent-shell-injection-via-RubyGem-filenames.patch
 # CVE-2026-84838, CVE-2026-84837 - verbatim from gitlab.com: https://gitlab.com/redhat/centos-stream/rpms/rpm/-/raw/c10s/0001-Fix-rpopen-rpclose-and-make-them-more-POSIXy.patch
 Patch12: rpm-4.19.1.1-CVE-2026-84838-11-rpopen-rpclose-more-POSIXy.patch
+# CVE-2026-95519 - adapted from github.com: https://github.com/rpm-software-management/rpm/commit/4f7be32ef288a231893dd4c45d4ef36584e3d4b6.patch (relative to the source it omits `-AT_XFAIL_IF([test $RPM_XFAIL -ne 0])`)
+Patch13: rpm-4.19.1.1-CVE-2026-95519.patch
+# CVE-2026-95521 - adapted from github.com: https://github.com/rpm-software-management/rpm/commit/4c609d887e076bf6b34d0a361e9996a7ee1c5f64.patch (relative to the source it omits `-AT_XFAIL_IF([test $RPM_XFAIL -ne 0])`)
+Patch14: rpm-4.19.1.1-CVE-2026-95521.patch
+# CVE-2026-95520 - adapted from github.com: https://github.com/rpm-software-management/rpm/commit/5bc8705e0f9a9ffc123fb1c693bdad13de9f7c03.patch (relative to the source it omits `- /* Skip over symlink target data in payload */`; `+ /* Skip over symlink target data in payload */`; `-./opt/linkme`)
+Patch15: rpm-4.19.1.1-CVE-2026-95520.patch
+# CVE-2026-103242 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/rpm/-/raw/imports/r10/rpm-4.19.1.1-31.el10_3/SOURCES/0001-Make-the-hex-validator-helper-function-internally-av.patch
+Patch16: rpm-4.19.1-CVE-2026-103242-p1.patch
+# CVE-2026-103242 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/rpm/-/raw/imports/r10/rpm-4.19.1.1-31.el10_3/SOURCES/0001-Move-hex-data-length-minimum-length-assumption-out-o.patch
+Patch17: rpm-4.19.1-CVE-2026-103242-p2.patch
+# CVE-2026-103242 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/rpm/-/raw/imports/r10/rpm-4.19.1.1-31.el10_3/SOURCES/0002-Harden-file-signature-data-population-in-the-rpmfile.patch
+Patch18: rpm-4.19.1-CVE-2026-103242-p3.patch
+# CVE-2026-103242 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/rpm/-/raw/imports/r10/rpm-4.19.1.1-31.el10_3/SOURCES/0003-Tighten-up-tag-type-validation-on-header-load.patch
+Patch19: rpm-4.19.1-CVE-2026-103242-p4.patch
+# CVE-2026-78367 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/rpm/-/raw/imports/r10/rpm-4.19.1.1-29.el10_3/SOURCES/0001-Prevent-command-injection-via-rpmbuild-t.patch
+Patch20: rpm-4.19.1-CVE-2026-78367.patch
 
 Requires: coreutils
 Requires: popt%{_isa} >= 1.10.2.1
@@ -688,6 +704,13 @@ fi
 %doc %{_defaultdocdir}/rpm/API/
 
 %changelog
+* Fri Dec 11 2026 pmp <packager@ciq.com> - 4.19.1.1-23.2
+- Fix CVE-2026-95519
+- Fix CVE-2026-95521
+- Fix CVE-2026-95520
+- Fix CVE-2026-103242
+- Fix CVE-2026-78367
+
 * Mon Dec 07 2026 pmp <packager@ciq.com> - 4.19.1.1-23.1
 - Fix CVE-2026-84233
 - Fix CVE-2026-84838
