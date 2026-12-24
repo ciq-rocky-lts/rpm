@@ -48,7 +48,7 @@
 Summary: The RPM package management system
 Name: rpm
 Version: %{rpmver}
-Release: %{?snapver:0.%{snapver}.}%{rel}.1%{?dist}
+Release: %{?snapver:0.%{snapver}.}%{rel}.2%{?dist}
 Url: http://www.rpm.org/
 Source0: http://ftp.rpm.org/releases/%{srcdir}/rpm-%{srcver}.tar.bz2
 %if %{with bdb} && %{with int_bdb}
@@ -148,6 +148,18 @@ Patch1007: rpm-4.16.1.3-extract-archiver-detection-out-of-doUncompress.patch
 Patch1008: rpm-4.16.1.3-CVE-2026-84837-prevent-command-injection-via-rpmbuild-t-filename.patch
 Patch1009: rpm-4.16.1.3-add-a-variable-argument-list-to-rpopen.patch
 Patch1010: rpm-4.16.1.3-fix-rpopen-rpclose-and-make-them-more-POSIXy.patch
+# CVE-2026-103242 - adapted from upstream:
+# https://github.com/rpm-software-management/rpm/commit/0de0ce4bca0dec588df250f6d443b7accec88e6b.patch
+# https://github.com/rpm-software-management/rpm/commit/e5a19bdd8fd8ad990f814523c2648daa26c08916.patch
+# https://github.com/rpm-software-management/rpm/commit/4a142372bb27375ccee6b0975cff8008dc249b77.patch
+# https://github.com/rpm-software-management/rpm/commit/184507c8f690085c5917347a2cfd9722bcd8ee94.patch
+Patch1011: rpm-4.16.1-CVE-2026-103242.patch
+# CVE-2026-95519 - from Rocky Linux: https://git.rockylinux.org/staging/rpms/rpm/-/raw/r9/SOURCES/0001-Remove-macro-expansion-from-manifest-parsing.patch
+Patch1012: rpm-4.16.1-CVE-2026-95519.patch
+# CVE-2026-95521 - from Rocky Linux: https://git.rockylinux.org/staging/rpms/rpm/-/raw/r9/SOURCES/0001-Prevent-command-injection-via-spec-source-basename.patch
+Patch1013: rpm-4.16.1-CVE-2026-95521.patch
+# CVE-2026-95520 - from Rocky Linux: https://git.rockylinux.org/staging/rpms/rpm/-/raw/r9/SOURCES/0001-Sanity-check-symlink-info-while-iterating-an-archive.patch
+Patch1014: rpm-4.16.1-CVE-2026-95520.patch
 
 # Partially GPL/LGPL dual-licensed and some bits with BSD
 # SourceLicense: (GPLv2+ and LGPLv2+ with exceptions) and BSD
@@ -676,6 +688,12 @@ fi
 %doc doc/librpm/html/*
 
 %changelog
+* Sat Dec 19 2026 pmp <packager@ciq.com> - 4.16.1.3-37.2
+- Fix CVE-2026-103242
+- Fix CVE-2026-95519
+- Fix CVE-2026-95521
+- Fix CVE-2026-95520
+
 * Fri Dec 04 2026 pmp <packager@ciq.com> - 4.16.1.3-37.1
 - Fix CVE-2026-78367, CVE-2026-84837
 
