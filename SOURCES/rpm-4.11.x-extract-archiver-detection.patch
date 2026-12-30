@@ -1,0 +1,152 @@
+From 7aabd4c44b5cf015ac3854cc16fc23e23a87f224 Mon Sep 17 00:00:00 2001
+From: Michal Domonkos <mdomonko@redhat.com>
+Date: Fri, 23 Oct 2026 14:01:04 +0200
+Subject: [PATCH] Extract archiver detection out of %{uncompress:...}
+
+Move the logic to determine the command line string to an internal macro
+API function called rpmGetArchiver(). This will be needed in the fix for
+CVE-2026-84837.
+
+No functional change.
+
+Backported to 4.11.3:
+
+- There is no doUncompress() yet, the detection is a part of doFoo().
+- There is no zstd support, drop that case.
+- Add the rpmmacro_internal.h header, it doesn't exist yet.
+
+diff --git a/rpmio/macro.c b/rpmio/macro.c
+--- a/rpmio/macro.c
++++ b/rpmio/macro.c
+@@ -32,6 +32,7 @@
+ #include "rpmio/rpmlua.h"
+ #endif
+
++#include "rpmio/rpmmacro_internal.h"
+ #include "debug.h"
+
+ /*! The structure used to store a macro. */
+@@ -810,41 +811,14 @@ doFoo(MacroBuf mb, int negate, const char * f, size_t fn,
+ 	(void)urlPath(buf, (const char **)&b);
+ 	if (*b == '\0') b = "/";
+     } else if (STREQ("uncompress", f, fn)) {
+-	rpmCompressedMagic compressed = COMPRESSED_OTHER;
++	const char *cmd = NULL;
+ 	for (b = buf; (c = *b) && isblank(c);)
+ 	    b++;
+ 	for (be = b; (c = *be) && !isblank(c);)
+ 	    be++;
+ 	*be++ = '\0';
+-	(void) rpmFileIsCompressed(b, &compressed);
+-	switch(compressed) {
+-	default:
+-	case COMPRESSED_NOT:
+-	    sprintf(be, "%%__cat %s", b);
+-	    break;
+-	case COMPRESSED_OTHER:
+-	    sprintf(be, "%%__gzip -dc %s", b);
+-	    break;
+-	case COMPRESSED_BZIP2:
+-	    sprintf(be, "%%__bzip2 -dc %s", b);
+-	    break;
+-	case COMPRESSED_ZIP:
+-	    sprintf(be, "%%__unzip %s", b);
+-	    break;
+-        case COMPRESSED_LZMA:
+-        case COMPRESSED_XZ:
+-            sprintf(be, "%%__xz -dc %s", b);
+-            break;
+-	case COMPRESSED_LZIP:
+-	    sprintf(be, "%%__lzip -dc %s", b);
+-	    break;
+-	case COMPRESSED_LRZIP:
+-	    sprintf(be, "%%__lrzip -dqo- %s", b);
+-	    break;
+-	case COMPRESSED_7ZIP:
+-	    sprintf(be, "%%__7zip x %s", b);
+-	    break;
+-	}
++	(void) rpmGetArchiver(b, &cmd);
++	sprintf(be, "%s%s", cmd, b);
+ 	b = be;
+     } else if (STREQ("getenv", f, fn)) {
+ 	b = getenv(buf);
+@@ -1530,3 +1504,46 @@ rpmExpandNumeric(const char *arg)
+
+     return rc;
+ }
++
++int
++rpmGetArchiver(const char *fn, const char **cmd)
++{
++    int rc = 0;
++    rpmCompressedMagic compressed = COMPRESSED_OTHER;
++    const char *s = NULL;
++
++    if (rpmFileIsCompressed(fn, &compressed))
++	rc = 1;
++
++    switch (compressed) {
++    default:
++    case COMPRESSED_NOT:
++	s = "%__cat ";
++	break;
++    case COMPRESSED_OTHER:
++	s = "%__gzip -dc ";
++	break;
++    case COMPRESSED_BZIP2:
++	s = "%__bzip2 -dc ";
++	break;
++    case COMPRESSED_ZIP:
++	s = "%__unzip ";
++	break;
++    case COMPRESSED_LZMA:
++    case COMPRESSED_XZ:
++	s = "%__xz -dc ";
++	break;
++    case COMPRESSED_LZIP:
++	s = "%__lzip -dc ";
++	break;
++    case COMPRESSED_LRZIP:
++	s = "%__lrzip -dqo- ";
++	break;
++    case COMPRESSED_7ZIP:
++	s = "%__7zip x ";
++	break;
++    }
++
++    *cmd = s;
++    return rc;
++}
+diff --git a/rpmio/rpmmacro_internal.h b/rpmio/rpmmacro_internal.h
+new file mode 100644
+--- /dev/null
++++ b/rpmio/rpmmacro_internal.h
+@@ -0,0 +1,27 @@
++#ifndef _H_MACRO_INTERNAL
++#define	_H_MACRO_INTERNAL
++
++/** \ingroup rpmio
++ * \file rpmio/rpmmacro_internal.h
++ *
++ * Internal Macro API
++ */
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/** \ingroup rpmmacro
++ * Return a command line (without fn) for extracting the archive fn.
++ * Always returns a command line, even on failure.
++ * @param fn		filename of the archive
++ * @retval cmd		command line (with a trailing space)
++ * @return		0 on success, 1 on failure
++ */
++int rpmGetArchiver(const char *fn, const char **cmd);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif	/* _H_MACRO_INTERNAL */
