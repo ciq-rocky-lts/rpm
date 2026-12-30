@@ -25,7 +25,7 @@
 Summary: The RPM package management system
 Name: rpm
 Version: %{rpmver}
-Release: %{?snapver:0.%{snapver}.}48.1%{?dist}
+Release: %{?snapver:0.%{snapver}.}48.2%{?dist}
 Group: System Environment/Base
 Url: http://www.rpm.org/
 Source0: http://rpm.org/releases/rpm-4.11.x/%{name}-%{srcver}.tar.bz2
@@ -172,6 +172,9 @@ Patch608: rpm-4.11.x-CVE-2017-7500.patch
 # Belongs to Patch 608, changes the code added by Patch 150
 Patch609: rpm-4.11.x-CVE-2017-7500-verify.patch
 Patch610: rpm-4.11.x-CVE-2021-20266.patch
+Patch611: rpm-4.11.x-CVE-2021-35939.patch
+# Needs Patch 611
+Patch612: rpm-4.11.x-CVE-2021-35938.patch
 
 # Partially GPL/LGPL dual-licensed and some bits with BSD
 # SourceLicense: (GPLv2+ and LGPLv2+ with exceptions) and BSD 
@@ -460,6 +463,8 @@ Requires: rpm-libs%{_isa} = %{version}-%{release}
 %patch608 -p1 -b .CVE-2017-7500
 %patch609 -p1 -b .CVE-2017-7500-verify
 %patch610 -p1 -b .CVE-2021-20266
+%patch611 -p1 -b .CVE-2021-35939
+%patch612 -p1 -b .CVE-2021-35938
 
 %if %{with int_bdb}
 ln -s db-%{bdbver} db
@@ -691,6 +696,10 @@ exit 0
 %doc COPYING doc/librpm/html/*
 
 %changelog
+* Wed Dec 30 2026 Jeff Uphoff <juphoff@ciq.com> - 4.11.3-48.2
+- Fix CVE-2021-35939: following unsafe symlinks in intermediate directories
+- Fix CVE-2021-35938: races when setting owner, mode and capabilities of files
+
 * Tue Dec 29 2026 Jeff Uphoff <juphoff@ciq.com> - 4.11.3-48.1
 - Fix CVE-2026-84837: command injection via the rpmbuild -t file name
 - Fix CVE-2026-95519: macro expansion of package and manifest paths
